@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الظواهر الشمسية</title>
+<style>
+  body { background:#111; color:#eee; font-family: Arial, sans-serif; text-align:center; padding:20px; }
+  h1 { color:#ffcc00; }
+  .gallery { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:20px; }
+  .item { cursor:pointer; transition: transform 0.2s; max-width:220px; }
+  .item img { width:100%; border-radius:10px; border:2px solid #555; }
+  .item:hover { transform: scale(1.05); }
+  .item p { margin:10px 0 0; font-weight:bold; }
+  
+  /* نافذة الشرح */
+  .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; }
+  .modal-content { background:#222; padding:20px; border-radius:12px; max-width:500px; text-align:right; color:#eee; position:relative; }
+  .close { color:#ff5555; position:absolute; top:10px; left:15px; font-size:24px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<h1>الظواهر الشمسية</h1>
+
+<div class="gallery">
+  <!-- الانفجارات الشمسية -->
+  <div class="item" onclick="showModal(`
+طاقة قوية جدًا من الأشعة السينية وأشعة غاما.
+
+بتأثر على:
+
+الاتصالات اللاسلكية.
+
+إشارات الـGPS.
+
+الأقمار الصناعية.`)">
+    <img src="./img-1.jpg" alt="Solar Flare">
+    <p>الانفجارات الشمسية</p>
+  </div>
+
+  <!-- الانبعاث الكتلي الإكليلي -->
+  <div class="item" onclick="showModal( `  سحب ضخمة من البلازما والمجالات المغناطيسية تخرج من الشمس.
+
+بتأثر على:
+
+الشبكات الكهربائية (ممكن تسبب انقطاع كهرباء).
+
+الأقمار الصناعية.
+
+المجال المغناطيسي للأرض.
+ `)">
+    <img src="./img-2.jpg" alt="CME">
+    <p>الانبعاث الكتلي الإكليلي</p>
+  </div>
+
+  <!-- الرياح الشمسية -->
+  <div class="item" onclick="showModal(`تيار مستمر من جسيمات مشحونة (إلكترونات وبروتونات).
+
+بتأثر على:
+
+أضواء الشفق القطبي (Aurora).
+
+الأقمار الصناعية إذا كانت قوية.
+`)">
+    <img src="img-3.jpg" alt="Solar Wind">
+    <p>الرياح الشمسية</p>
+  </div>
+
+  <!-- العواصف الشمسية -->
+  <div class="item" onclick="showModal(`نتيجة تفاعل الـ CME أو الرياح الشمسية مع مجال الأرض المغناطيسي.
+
+بتأثر على:
+
+الملاحة الجوية.
+
+رواد الفضاء.
+
+شبكات الكهرباء الضخمة.`)">
+    <img src="./img-4.jpg" alt="Solar Storm">
+    <p>العواصف الشمسية</p>
+  </div>
+</div>
+
+<!-- نافذة الشرح -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-text"></p>
+  </div>
+</div>
+
+<script>
+function showModal(title, text) {
+  document.getElementById('modal-title').innerText = title;
+  document.getElementById('modal-text').innerText = text;
+  document.getElementById('modal').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
+
